@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#101214">
   <link rel="preload" href="img/hero.webp" as="image">
   <!-- mudou o CSS ou o JS? suba o número, senão o navegador usa o arquivo antigo -->
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <script src="main.js?v=3"></script>
-  <script src="vitrine.js?v=2" defer></script>
+  <script src="vitrine.js?v=3" defer></script>
 </head>
 <body>
   <div class="abertura" aria-hidden="true">
@@ -48,36 +48,36 @@
     </header>
 
     <div class="hero-texto">
-      <h1>Parafuso, correia, ferramenta e EPI. <span class="destaque">Em Santa Isabel.</span></h1>
-      <p>Do rolamento ao motor elétrico, para oficina, obra e sítio.</p>
+      <h1>Ferramenta, parafuso e EPI em Santa Isabel</h1>
+      <p>Procure no catálogo, monte sua lista e envie pelo WhatsApp.</p>
 
-      <div class="acoes">
-        <a class="botao botao--cheio" href="https://wa.me/5511930853550" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c-.5 3 3.5 7 6.500 6.500l1-1.500-2.500-1.200-1 1c-1.200-.5-2.300-1.600-2.800-2.800l1-1L10 7z"/></svg>
-          Pedir no WhatsApp
-        </a>
-        <a class="botao" href="catalogo.html">Ver catálogo</a>
-      </div>
+      <form class="busca" action="catalogo.html" role="search">
+        <input type="search" name="busca" placeholder="Buscar produto" aria-label="Buscar no catálogo" autocomplete="off">
+        <button type="submit">Buscar</button>
+      </form>
 
-      <p class="fatos">Entrega e encomendas · Segunda a sexta, 8h às 18h</p>
+      <ul class="atalhos">
+        <li><a href="catalogo.html?categoria=Ferramentas">Ferramentas</a></li>
+        <li><a href="catalogo.html?categoria=M%C3%A1quinas">Máquinas</a></li>
+        <li><a href="catalogo.html?categoria=EPIs">EPIs</a></li>
+        <li><a href="catalogo.html?categoria=Acess%C3%B3rios">Acessórios</a></li>
+      </ul>
     </div>
   </div>
 
-  <section class="secao tem" id="categorias" aria-labelledby="categorias-titulo">
-    <h2 id="categorias-titulo">O que tem na loja</h2>
-    <ul class="tem-lista">
-      <li><a href="catalogo.html?categoria=Ferramentas"><strong>Ferramentas</strong><span>Alicates, jogos de soquete, saca-polia, pá e carrinho de mão</span></a></li>
-      <li><a href="catalogo.html?categoria=M%C3%A1quinas"><strong>Máquinas</strong><span>Motor elétrico, roçadeira, engraxadeira e macaco jacaré</span></a></li>
-      <li><a href="catalogo.html?categoria=EPIs"><strong>EPIs</strong><span>Luvas, botas, respirador, máscara e óculos de solda</span></a></li>
-      <li><a href="https://wa.me/5511930853550?text=Ol%C3%A1!%20Procuro%20uma%20pe%C3%A7a." target="_blank" rel="noopener"><strong>Parafusos e peças</strong><span>Parafusos, porcas, rolamentos, polias, correias e retentores</span></a></li>
-    </ul>
-    <p class="marcas">Trabalhamos com marcas como Gedore, DeWalt, Makita, Stanley, Tramontina e Vonder.</p>
-  </section>
-
-  <section class="secao vitrine" id="vitrine" aria-labelledby="vitrine-titulo" hidden>
-    <h2 id="vitrine-titulo">Do catálogo</h2>
-    <ul class="vitrine-lista" id="vitrine-lista"></ul>
-    <a class="botao" href="catalogo.html">Ver o catálogo inteiro</a>
+  <section class="vitrine" id="categorias" aria-labelledby="vitrine-titulo">
+    <div class="vitrine-caixa">
+      <div class="vitrine-topo">
+        <h2 id="vitrine-titulo">Catálogo</h2>
+        <a class="botao botao--escuro" href="catalogo.html">Ver todos os produtos</a>
+      </div>
+      <ul class="vitrine-lista" id="vitrine-lista"></ul>
+      <div class="vitrine-pecas">
+        <p><strong>Parafusos, porcas, rolamentos, polias e correias</strong> não estão todos na lista. Mande a medida ou uma foto da peça.</p>
+        <a class="botao botao--escuro" href="https://wa.me/5511930853550?text=Ol%C3%A1!%20Procuro%20uma%20pe%C3%A7a." target="_blank" rel="noopener">Mandar no WhatsApp</a>
+      </div>
+      <p class="marcas">Marcas como Gedore, DeWalt, Makita, Stanley, Tramontina e Vonder.</p>
+    </div>
   </section>
 
   <section class="secao sobre" id="sobre" aria-labelledby="sobre-titulo">

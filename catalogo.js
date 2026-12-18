@@ -212,6 +212,7 @@ const chips = ['', ...categorias].map((c) => {
 });
 $('filtros').append(...chips);
 
+$('busca').value = new URLSearchParams(location.search).get('busca') || '';  // veio da busca da página inicial
 $('busca').addEventListener('input', filtra);
 $('marca').addEventListener('change', filtra);
 $('abrir-pedido').addEventListener('click', () => $('pedido').showModal());

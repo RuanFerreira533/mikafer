@@ -22,7 +22,7 @@ a:focus-visible { outline: 2px solid var(--amarelo); outline-offset: 4px; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+.hero { position: relative; isolation: isolate; min-height: min(780px, 88svh); display: flex; flex-direction: column; overflow: hidden; }
 .hero-foto { position: absolute; inset: 0 0 0 auto; width: 82%; height: 100%; object-fit: cover; object-position: 70% center; z-index: -2; }
 /* escurece a esquerda para o texto ficar legível */
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
@@ -54,8 +54,13 @@ h1 { max-width: 9.5em; font-size: clamp(40px, min(5.6vw, 11vh), 104px); line-hei
 .hero-texto p { max-width: 23em; margin-top: 24px; font-size: clamp(17px, 1.5vw, 25px); color: #d5d8da; }
 .acoes { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 32px; }
 
-.fatos { margin-top: clamp(28px, 6vh, 56px); padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .25); }
-.hero-texto p.fatos { font-size: 15px; }
+.busca { display: flex; width: min(560px, 100%); margin-top: 28px; padding: 6px; background: #fff; border-radius: 8px; }
+.busca input { flex: 1; min-width: 0; min-height: 52px; padding: 0 14px; border: 0; background: none; color: var(--preto); font: inherit; font-size: 18px; }
+.busca button { padding: 0 28px; border: 0; border-radius: 6px; background: var(--amarelo); color: var(--preto); font: 800 17px "Archivo", system-ui, sans-serif; cursor: pointer; }
+.busca :focus-visible { outline: 3px solid var(--verde); outline-offset: 1px; }
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; list-style: none; }
+.atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .45); border-radius: 6px; background: rgb(16 18 20 / .6); font-weight: 600; }
+.atalhos a:hover { border-color: var(--amarelo); color: var(--amarelo); }
 
 h2 { margin-top: 16px; text-wrap: balance; font-size: clamp(30px, 3.8vw, 60px); line-height: 1.12; font-weight: 800; font-style: italic; font-stretch: 92%; letter-spacing: -.02em; }
 .secao h2 { margin: 0 auto 32px; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.05; font-style: normal; font-stretch: 70%; letter-spacing: 0; text-transform: uppercase; }
@@ -64,20 +69,21 @@ h2 { margin-top: 16px; text-wrap: balance; font-size: clamp(30px, 3.8vw, 60px); 
 /* ---------- sobre, avaliações e localização ---------- */
 .secao { max-width: 1400px; margin: 0 auto; padding: clamp(56px, 6vw, 96px) var(--gutter); }
 
-/* o que tem na loja: bloco verde, como placa */
-.tem { max-width: none; background: var(--verde); color: var(--preto); }
-.tem > * { max-width: 1200px; margin-inline: auto; }
-.tem-lista { list-style: none; border-top: 3px solid var(--preto); }
-.tem-lista a { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px 32px; align-items: center; padding: 20px 0; border-bottom: 1px solid rgb(16 18 20 / .45); }
-.tem-lista strong { font-size: clamp(34px, 5vw, 76px); line-height: 1; font-weight: 800; font-stretch: 65%; text-transform: uppercase; }
-.tem-lista span { font-size: clamp(16px, 1.3vw, 20px); font-weight: 600; }
-.tem-lista a:hover, .tem-lista a:focus-visible { background: var(--preto); color: var(--amarelo); padding-inline: 16px; outline: 0; }
-.marcas { margin-top: 24px; font-weight: 600; }
-
-.vitrine-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; list-style: none; }
-.vitrine-lista img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 10px; }
-.vitrine-lista a { display: block; font-weight: 700; line-height: 1.3; }
-.vitrine-lista a:hover { color: var(--amarelo); }
+/* o catálogo é o centro da página: bloco claro, igual ao da página do catálogo */
+.vitrine { padding: clamp(40px, 5vw, 72px) var(--gutter); background: #f2f3ef; color: var(--preto); }
+.vitrine-caixa { max-width: 1400px; margin: 0 auto; }
+.vitrine-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.vitrine h2 { margin: 0; font-size: clamp(44px, 6vw, 88px); line-height: 1; font-style: normal; font-stretch: 70%; text-transform: uppercase; }
+.botao--escuro, .botao--escuro:hover { background: var(--preto); border-color: var(--preto); color: #fff; }
+.vitrine-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; min-height: 320px; list-style: none; }
+.vitrine-lista a { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #fff; border: 1px solid #d5d8d1; border-radius: 6px; }
+.vitrine-lista a:hover { border-color: var(--preto); }
+.vitrine-lista img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.vitrine-lista small { padding: 12px 14px 0; color: #575d55; font-size: 13px; }
+.vitrine-lista strong { padding: 2px 14px 16px; font-size: 17px; line-height: 1.3; }
+.vitrine-pecas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding: 24px; background: var(--verde); border-radius: 6px; }
+.vitrine-pecas p { max-width: 36em; font-size: 18px; }
+.marcas { margin-top: 20px; color: #575d55; }
 
 .linhas div { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--grafite); }
 .linhas dt { font-size: 20px; font-weight: 800; }
@@ -247,7 +253,6 @@ h2 { margin-top: 16px; text-wrap: balance; font-size: clamp(30px, 3.8vw, 60px); 
   .hero-foto { inset: 0 0 auto 0; width: 100%; height: 62%; object-position: 68% center; }
   .hero::before { background: linear-gradient(180deg, var(--preto) 6%, rgb(16 18 20 / .25) 24%, rgb(16 18 20 / .35) 38%, var(--preto) 61%); }
   .hero-texto { justify-content: flex-end; padding-top: 220px; padding-bottom: 36px; }
-  .acoes, .acoes .botao { width: 100%; }
   .zap.fora { display: none; }
   .zap:not(.fora) { display: inline-flex; }
   .zap { position: fixed; right: 12px; bottom: 12px; z-index: 5; min-height: 48px; padding: 0 18px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
@@ -313,7 +318,7 @@ h2 { margin-top: 16px; text-wrap: balance; font-size: clamp(30px, 3.8vw, 60px); 
 .entrada .hero-foto { animation: foto 2.2s var(--suave) 1.15s backwards var(--estado, paused); }
 .entrada .topo > * { animation: desce .7s var(--suave) var(--d) backwards var(--estado, paused); }
 .entrada .palavra > span { animation: palavra .9s var(--suave) calc(1.4s + var(--i) * 85ms) backwards var(--estado, paused); }
-.entrada .hero-texto p, .entrada .acoes .botao, .entrada .fatos { animation: sobe .8s var(--suave) var(--d) backwards var(--estado, paused); }
+.entrada .hero-texto p, .entrada .busca, .entrada .atalhos { animation: sobe .8s var(--suave) var(--d) backwards var(--estado, paused); }
 
 .logo { --d: 1.5s; }
 .menu { --d: 1.6s; }
@@ -321,7 +326,8 @@ h2 { margin-top: 16px; text-wrap: balance; font-size: clamp(30px, 3.8vw, 60px); 
 .hero-texto p { --d: 2.05s; }
 .acoes .botao { --d: 2.2s; }
 .acoes .botao + .botao { --d: 2.32s; }
-.fatos { --d: 2.45s; }
+.busca { --d: 2.2s; }
+.atalhos { --d: 2.35s; }
 
 /* a janela esconde a palavra antes de subir; a folga evita cortar acento, "ç" e a ponta do itálico */
 .palavra { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .1em .14em; margin: -.1em -.1em -.14em; }
