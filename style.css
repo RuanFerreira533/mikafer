@@ -65,6 +65,13 @@ h1 { max-width: 9.5em; font-size: clamp(40px, min(5.6vw, 11vh), 104px); line-hei
 .selos li:first-child { padding-left: 0; border: 0; }
 .selos svg { width: 38px; height: 38px; color: var(--amarelo); }
 
+/* ---------- marcas passando ---------- */
+.passando { overflow: hidden; border-block: 1px solid var(--grafite); background: #000; }
+.passando-trilho { display: flex; width: max-content; }
+.passando ul { display: flex; list-style: none; }
+.passando li { padding: 18px 40px; border-right: 2px solid var(--verde); font-size: 18px; font-weight: 800; font-style: italic; text-transform: uppercase; white-space: nowrap; }
+.anima .passando-trilho { animation: passa 40s linear infinite; }
+
 /* ---------- categorias ---------- */
 .categorias { position: relative; isolation: isolate; overflow: hidden; padding: clamp(56px, 6vw, 88px) clamp(20px, 3vw, 50px); text-align: center; }
 /* faixas diagonais do fundo */
@@ -106,7 +113,6 @@ h2 em { color: var(--amarelo); }
 .vantagens svg { flex: none; width: 42px; height: 42px; color: var(--amarelo); }
 .vantagens strong { display: block; font-size: 19px; }
 .vantagens span { display: block; font-size: 15px; color: #b6babd; }
-.marcas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(24px, 4vw, 64px); padding-top: 36px; border-top: 1px solid var(--grafite); list-style: none; font-size: clamp(19px, 2vw, 30px); font-weight: 800; font-style: italic; text-transform: uppercase; color: #8b9296; }
 
 .avaliacoes { background: #0b0c0d; }
 .aval-nota { margin-top: 28px; }
@@ -171,12 +177,12 @@ h2 em { color: var(--amarelo); }
 .produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; max-width: 1400px; margin: 0 auto; list-style: none; }
 .produto { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--grafite); border-radius: 18px; background: #15171a; transition: border-color .25s; }
 .produto:hover { border-color: var(--amarelo); }
-.produto-foto { display: grid; place-items: center; aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 60%, #23282c, #101214 75%); }
+.produto-foto { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #fff; }
 .produto-foto { overflow: hidden; }
 .produto-foto img { width: 100%; height: 100%; object-fit: cover; }
 .produto .produto-foto img { transition: transform .3s ease-out; }
 @media (hover: hover) { .produto:hover .produto-foto img { transform: scale(1.1); } }
-.produto-foto svg { width: 34%; height: auto; aspect-ratio: 1; color: var(--amarelo); stroke-width: 1.2; }
+.produto-foto svg { width: 34%; height: auto; aspect-ratio: 1; color: #9aa0a6; stroke-width: 1.2; }
 .produto-corpo { flex: 1; display: flex; flex-direction: column; padding: 16px; }
 .produto-cat { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8b9296; }
 .produto-corpo h2 { margin: 6px 0; font-size: 17px; line-height: 1.3; font-style: normal; font-stretch: normal; letter-spacing: 0; }
