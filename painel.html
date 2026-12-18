@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Área da loja | MikaFer</title>
+  <meta name="theme-color" content="#101214">
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="painel.css?v=5">
+  <script src="painel.js?v=6" defer></script>
+</head>
+<body class="painel">
+  <header class="topo">
+    <a class="logo" href="/">
+      <img src="img/logo-m.webp" width="1014" height="232" alt="">
+      <img src="img/logo-nome.webp" width="1014" height="218" alt="MikaFer Ferramentas e Ferragens, voltar ao site">
+    </a>
+    <div class="painel-links">
+      <a class="botao botao--menor" href="catalogo.html">Ver catálogo</a>
+      <button type="button" class="botao botao--menor" id="sair" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <form class="entrar" id="entrar" hidden>
+      <h1>Área da loja</h1>
+      <label>E-mail <input type="email" name="email" autocomplete="username" required></label>
+      <label>Senha <input type="password" name="senha" autocomplete="current-password" required></label>
+      <p class="erro" id="entrar-erro" role="alert"></p>
+      <button class="botao botao--cheio">Entrar</button>
+    </form>
+
+    <section class="gestao" id="gestao" hidden>
+      <div class="gestao-topo">
+        <div>
+          <h1>Painel da loja</h1>
+          <p>Produtos, estoque, entradas e baixas.</p>
+        </div>
+        <button type="button" class="botao botao--cheio botao--menor" id="novo">Novo produto</button>
+      </div>
+
+      <div class="resumo">
+        <button type="button" class="cartao" data-situacao=""><span>Produtos</span><strong id="r-total">0</strong><small>cadastrados</small></button>
+        <button type="button" class="cartao cartao--baixo" data-situacao="baixo"><span>Estoque baixo</span><strong id="r-baixo">0</strong><small>precisam de reposição</small></button>
+        <button type="button" class="cartao cartao--zerado" data-situacao="zerado"><span>Sem estoque</span><strong id="r-zerado">0</strong><small>zerados</small></button>
+      </div>
+
+      <div class="abas">
+        <button type="button" id="aba-produtos" aria-pressed="true">Produtos</button>
+        <button type="button" id="aba-historico" aria-pressed="false">Entradas e baixas</button>
+      </div>
+
+      <div id="ver-produtos">
+        <div class="filtros-painel">
+          <input type="search" id="busca" placeholder="Buscar por nome, código ou marca" aria-label="Buscar produto">
+          <select id="f-categoria" aria-label="Categoria">
+            <option value="">Todas as categorias</option><option>Ferramentas</option><option>Máquinas</option><option>EPIs</option><option>Acessórios</option>
+          </select>
+          <select id="f-marca" aria-label="Marca"><option value="">Todas as marcas</option></select>
+          <select id="f-situacao" aria-label="Situação do estoque">
+            <option value="">Todo o estoque</option><option value="com">Com estoque</option><option value="baixo">Estoque baixo</option><option value="zerado">Sem estoque</option>
+          </select>
+          <select id="f-site" aria-label="Visível no site">
+            <option value="">No site e ocultos</option><option value="sim">Só os do site</option><option value="nao">Só os ocultos</option>
+          </select>
+          <select id="f-falta" aria-label="Cadastro incompleto">
+            <option value="">Qualquer cadastro</option><option value="foto">Sem foto</option><option value="codigo">Sem código</option>
+          </select>
+          <select id="ordem" aria-label="Ordenar">
+            <option value="nome">Nome, de A a Z</option><option value="estoque">Menor estoque primeiro</option><option value="novos">Mais novos primeiro</option>
+          </select>
+        </div>
+        <div class="contagem-linha">
+          <p class="contagem" id="contagem" role="status"></p>
+          <button type="button" id="limpar" hidden>Limpar filtros</button>
+        </div>
+        <ul class="linhas" id="lista"></ul>
+      </div>
+
+      <div id="ver-historico" hidden>
+        <p class="contagem" id="historico-aviso" role="status"></p>
+        <ul class="historico" id="historico"></ul>
+      </div>
+    </section>
+    <noscript><p class="gestao">Ligue o JavaScript para usar a área da loja.</p></noscript>
+  </main>
+
+  <dialog class="editor" id="editor" aria-labelledby="editor-titulo">
+    <form id="produto" novalidate>
+      <div class="editor-topo">
+        <h2 id="editor-titulo">Novo produto</h2>
+        <button type="button" class="fechar" id="fechar" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="editor-corpo">
+        <div class="coluna-foto">
+          <label class="foto-caixa" id="foto-caixa">
+            <img id="previa" alt="Foto de capa" hidden>
+            <span id="foto-texto">Escolher fotos</span>
+            <input type="file" name="foto" accept="image/*" multiple aria-label="Fotos do produto">
+          </label>
+          <ul class="minis" id="minis" hidden></ul>
+          <p class="dica">Até 8 fotos. Toque em uma para usar como capa.</p>
+          <label class="chave"><input type="checkbox" name="ativo"> Mostrar no site</label>
+        </div>
+
+        <div class="campos">
+          <fieldset>
+            <legend>Produto</legend>
+            <label class="cheio">Nome <input name="nome" maxlength="120"></label>
+            <label>Código <input name="codigo" maxlength="40" placeholder="Interno ou de barras" autocomplete="off"></label>
+            <label>Categoria
+              <select name="categoria"><option>Ferramentas</option><option>Máquinas</option><option>EPIs</option><option>Acessórios</option></select>
+            </label>
+            <label>Marca <input name="marca" list="marcas" autocomplete="off"></label>
+            <label>Vendido por
+              <select name="unidade">
+                <option value="un">Unidade</option><option value="par">Par</option><option value="cx">Caixa</option><option value="pct">Pacote</option><option value="kg">Quilo</option><option value="m">Metro</option><option value="L">Litro</option>
+              </select>
+            </label>
+            <datalist id="marcas"></datalist>
+          </fieldset>
+
+          <fieldset>
+            <legend>Estoque</legend>
+            <label id="campo-inicial">Quantidade em estoque <input name="inicial" inputmode="decimal" placeholder="0"></label>
+            <div class="saldo" id="saldo">
+              <span>Em estoque <strong id="saldo-valor"></strong></span>
+              <button type="button" class="sec" id="editor-baixa">Dar baixa</button>
+              <button type="button" class="sec" id="editor-entrada">Entrada</button>
+            </div>
+            <label>Avisar quando chegar em <input name="minimo" inputmode="decimal" placeholder="0"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>No site</legend>
+            <label class="cheio">Descrição <textarea name="descricao" rows="2"></textarea></label>
+            <div class="cheio">
+              <p class="titulo-campo">Especificações</p>
+              <div id="specs"></div>
+              <button type="button" class="sec" id="mais-spec">Adicionar especificação</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="editor-acoes">
+        <p class="erro" id="erro" role="alert"></p>
+        <button type="button" class="apagar" id="apagar">Apagar produto</button>
+        <button class="botao botao--cheio" id="salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="movimento" id="movimento" aria-labelledby="mov-titulo">
+    <form id="lancar" novalidate>
+      <div class="editor-topo">
+        <h2 id="mov-titulo">Estoque</h2>
+        <button type="button" class="fechar" id="mov-fechar" aria-label="Fechar">✕</button>
+      </div>
+      <div class="mov-corpo">
+        <p class="mov-produto" id="mov-produto"></p>
+        <div class="tipo">
+          <label><input type="radio" name="tipo" value="saida"> Dar baixa</label>
+          <label><input type="radio" name="tipo" value="entrada"> Entrada</label>
+        </div>
+        <label>Quantidade <input name="qtd" inputmode="decimal" autocomplete="off"></label>
+        <label>Motivo <select name="motivo"></select></label>
+        <p class="dica" id="mov-previa" role="status"></p>
+        <p class="erro" id="mov-erro" role="alert"></p>
+        <button class="botao botao--cheio" id="confirmar">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

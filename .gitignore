@@ -1,0 +1,5 @@
+# configuração local, não faz parte do site
+.claude/
+__pycache__/
+*.log
+.env*

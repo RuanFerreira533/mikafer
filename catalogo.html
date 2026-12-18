@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de ferramentas, máquinas e EPIs | MikaFer - Santa Isabel - SP</title>
+  <meta name="description" content="Ferramentas, máquinas, EPIs, parafusos e rolamentos na MikaFer, em Santa Isabel - SP. Monte sua lista e peça o orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#101214">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="catalogo.js?v=8" defer></script>
+</head>
+<body class="pagina-catalogo">
+  <header class="topo">
+    <a class="logo" href="/">
+      <img src="img/logo-m.webp" width="1014" height="232" alt="">
+      <img src="img/logo-nome.webp" width="1014" height="218" alt="MikaFer Ferramentas e Ferragens, voltar ao início">
+    </a>
+
+    <nav class="menu" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="catalogo.html" aria-current="page">Catálogo</a>
+      <a href="/#sobre">Sobre Nós</a>
+      <a href="/#localizacao">Localização</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+
+    <a class="botao botao--fale" href="https://wa.me/5511930853550" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c-.5 3 3.5 7 6.500 6.500l1-1.500-2.500-1.200-1 1c-1.200-.5-2.300-1.600-2.800-2.800l1-1L10 7z"/></svg>
+      Fale Conosco
+    </a>
+  </header>
+
+  <main class="loja">
+    <div class="loja-cabeca">
+      <p class="rotulo">Catálogo</p>
+      <h1>Monte seu <em>pedido</em></h1>
+      <p>Escolha os itens e envie a lista pelo WhatsApp. A loja responde com valores e disponibilidade.</p>
+    </div>
+
+    <div class="loja-barra">
+      <input type="search" id="busca" placeholder="O que você procura?" aria-label="Buscar produto" autocomplete="off">
+      <select id="marca" aria-label="Filtrar por marca"><option value="">Todas as marcas</option></select>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+
+    <p class="contagem" id="contagem" role="status"></p>
+    <ul class="produtos" id="produtos"></ul>
+
+    <div class="vazio" id="vazio" hidden>
+      <p>Não achamos esse item na lista. A loja aceita encomendas.</p>
+      <a class="botao botao--cheio" id="perguntar" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+    </div>
+
+    <noscript><p class="vazio">Para ver o catálogo, ligue o JavaScript ou <a href="https://wa.me/5511930853550">chame a loja no WhatsApp</a>.</p></noscript>
+
+    <!-- tirar quando os produtos de verdade forem cadastrados -->
+    <p class="exemplo">Confirme medidas, modelos e disponibilidade com a loja.</p>
+  </main>
+
+  <footer class="loja-rodape">
+    <p>R. Profa. Laurentina L C Silva, 64, Santa Isabel - SP · Segunda a sexta, 8h às 18h</p>
+    <p><a href="https://wa.me/5511930853550" target="_blank" rel="noopener">WhatsApp (11) 93085-3550</a> · <a href="tel:+551146800212">(11) 4680-0212</a></p>
+    <p><a href="painel.html">Área da loja</a></p>
+  </footer>
+
+  <button type="button" class="botao botao--cheio meu-pedido" id="abrir-pedido" aria-haspopup="dialog" hidden></button>
+
+  <!-- especificações: abre ao clicar num produto -->
+  <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
+    <div class="detalhe-caixa">
+      <button type="button" class="fechar" id="fechar-detalhe" aria-label="Fechar">✕</button>
+      <div class="detalhe-galeria">
+        <div class="produto-foto" id="detalhe-foto"></div>
+        <div class="detalhe-minis" id="detalhe-minis" hidden></div>
+      </div>
+      <div class="detalhe-info">
+        <span class="produto-cat" id="detalhe-cat"></span>
+        <h2 id="detalhe-nome"></h2>
+        <p id="detalhe-descricao"></p>
+        <h3>Especificações</h3>
+        <dl id="detalhe-specs"></dl>
+        <div id="detalhe-acao"></div>
+        <a class="botao" id="detalhe-whats" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido-caixa">
+      <div class="pedido-topo">
+        <h2 id="pedido-titulo">Meu pedido</h2>
+        <button type="button" class="fechar" id="fechar-pedido" aria-label="Fechar">✕</button>
+      </div>
+      <ul class="pedido-lista" id="pedido-lista"></ul>
+      <p class="pedido-vazio" id="pedido-vazio">Sua lista está vazia.</p>
+      <a class="botao botao--cheio" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <small>Sem pagamento pelo site. Você combina tudo na conversa.</small>
+    </div>
+  </dialog>
+</body>
+</html>
