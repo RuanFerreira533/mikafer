@@ -259,6 +259,9 @@ async function carrega() {
   $('marca').append(...marcas.map((m) => new Option(m, m)));
   desenhaPedido();
   filtra();
+  // veio de um produto da página inicial: já abre ele
+  const aberto = PRODUTOS.find((p) => String(p.id) === new URLSearchParams(location.search).get('produto'));
+  if (aberto) abreDetalhe(aberto);
 }
 
 carrega();

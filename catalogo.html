@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#101214">
   <!-- aqui, e não só no style.css: o navegador precisa saber da transição antes de o CSS chegar -->
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-  <link rel="stylesheet" href="style.css?v=16">
-  <script src="catalogo.js?v=8" defer></script>
+  <link rel="stylesheet" href="style.css?v=18">
+  <script src="catalogo.js?v=9" defer></script>
 </head>
 <body class="pagina-catalogo">
   <header class="topo">
@@ -21,7 +21,7 @@
     <nav class="menu" aria-label="Principal">
       <a href="/">Início</a>
       <a href="catalogo.html" aria-current="page">Catálogo</a>
-      <a href="/#sobre">Sobre Nós</a>
+      <a href="/#sobre">Entregas</a>
       <a href="/#localizacao">Localização</a>
       <a href="/#contato">Contato</a>
     </nav>
@@ -34,9 +34,8 @@
 
   <main class="loja">
     <div class="loja-cabeca">
-      <p class="rotulo">Catálogo</p>
-      <h1>Monte seu <em>pedido</em></h1>
-      <p>Escolha os itens e envie a lista pelo WhatsApp. A loja responde com valores e disponibilidade.</p>
+      <h1>Catálogo</h1>
+      <p>Monte sua lista e envie pelo WhatsApp.</p>
     </div>
 
     <div class="loja-barra">
@@ -55,8 +54,7 @@
 
     <noscript><p class="vazio">Para ver o catálogo, ligue o JavaScript ou <a href="https://wa.me/5511930853550">chame a loja no WhatsApp</a>.</p></noscript>
 
-    <!-- tirar quando os produtos de verdade forem cadastrados -->
-    <p class="exemplo">Confirme medidas, modelos e disponibilidade com a loja.</p>
+    <p class="exemplo">Não achou? <a href="https://wa.me/5511930853550?text=Ol%C3%A1!%20Procuro%20um%20produto%20que%20n%C3%A3o%20achei%20no%20site." target="_blank" rel="noopener">Pergunte no WhatsApp</a>. Confirme medidas e disponibilidade com a loja.</p>
   </main>
 
   <footer class="loja-rodape">
